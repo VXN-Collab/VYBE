@@ -3,612 +3,307 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VYBE - Genesis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYBE — The Evolution</title>
 <style>
 :root{
- --bg:#090912;
- --panel:#151525;
- --accent:#a855f7;
- --blue:#38bdf8;
- --text:#f5f3ff;
- --muted:#9895ad;
+ --bg:#090912;--panel:#151525;--accent:#a855f7;
+ --blue:#38bdf8;--text:#f5f3ff;--muted:#a5a2b7;
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,sans-serif;
- padding-bottom:100px;
-}
-button,input,select{font:inherit}
-button{
- cursor:pointer;
- border:0;
- border-radius:12px;
- padding:12px 16px;
- background:var(--panel);
- color:var(--text);
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding-bottom:150px}
+header{position:sticky;top:0;z-index:10;background:var(--bg);padding:20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-size:30px;font-weight:900;letter-spacing:7px;color:var(--accent)}
+small,p{color:var(--muted);line-height:1.6}
+main{max-width:850px;margin:auto;padding:20px}
+h1{font-size:28px}h2{font-size:21px}
+.card{background:var(--panel);padding:22px;border-radius:20px;margin-bottom:16px;border:1px solid #ffffff0c}
+.hero{background:linear-gradient(135deg,var(--panel),var(--bg));border:1px solid var(--accent);padding:28px;border-radius:24px;margin-bottom:20px}
+.hero h1{font-size:38px;letter-spacing:4px}
+button,input,textarea,select{font:inherit;border-radius:12px;padding:13px;border:1px solid #ffffff15}
+button{background:var(--panel);color:var(--text);cursor:pointer}
 button:active{transform:scale(.97)}
-button:focus-visible{outline:2px solid var(--blue)}
-header{
- position:sticky;
- top:0;
- z-index:10;
- background:var(--bg);
- padding:18px;
- border-bottom:1px solid #ffffff12;
- display:flex;
- align-items:center;
- justify-content:space-between;
-}
-.logo{
- font-size:29px;
- font-weight:900;
- letter-spacing:7px;
- background:linear-gradient(120deg,var(--blue),var(--accent),#ec4899);
- -webkit-background-clip:text;
- color:transparent;
-}
-.small{font-size:12px;color:var(--muted)}
-main{max-width:750px;margin:auto;padding:18px}
-h1{font-size:27px;margin:12px 0}
-h2{font-size:19px;margin:24px 0 12px}
-h3{margin:8px 0}
-p{line-height:1.6;color:var(--muted)}
-.card{
- background:var(--panel);
- border:1px solid #ffffff0d;
- border-radius:20px;
- padding:18px;
- margin-bottom:14px;
-}
-.hero{
- padding:30px 22px;
- background:linear-gradient(135deg,#251445,#14233e);
- border:1px solid #a855f744;
- border-radius:24px;
- margin-bottom:20px;
-}
-.hero h1{font-size:36px;letter-spacing:3px}
-.primary{
- background:linear-gradient(120deg,var(--accent),#6366f1);
- color:white;
- font-weight:bold;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;
-}
-.tile{
- text-align:left;
- min-height:110px;
- border:1px solid #ffffff10;
-}
-.tile span{display:block;font-size:26px;margin-bottom:12px}
-.row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
-}
-.avatar{
- width:60px;height:60px;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#312e81,#a855f7);
- border-radius:50%;
- font-size:28px;
- flex-shrink:0;
-}
-.large-avatar{
- width:100px;height:100px;
- margin:10px auto;
- font-size:48px;
- border:3px solid var(--accent);
-}
-.progress{
- height:7px;
- background:#ffffff15;
- border-radius:10px;
- overflow:hidden;
- margin:12px 0;
-}
-.progress div{
- height:100%;
- background:linear-gradient(90deg,var(--accent),var(--blue));
-}
-nav{
- position:fixed;
- bottom:0;left:0;right:0;
- display:flex;
- justify-content:center;
- background:var(--panel);
- border-top:1px solid #ffffff15;
- padding:10px 4px max(12px,env(safe-area-inset-bottom));
- z-index:20;
-}
-nav button{
- flex:1;
- max-width:140px;
- background:transparent;
- font-size:10px;
- padding:7px 2px;
- color:var(--muted);
-}
-nav button span{
- display:block;
- font-size:22px;
- margin-bottom:5px;
-}
-nav button.active{color:var(--accent)}
-.tag{
- display:inline-block;
- padding:6px 10px;
- background:#a855f720;
- color:#c084fc;
- border-radius:20px;
- font-size:12px;
- margin:3px;
-}
+.primary{background:var(--accent);color:white;font-weight:bold}
+input,textarea,select{background:var(--bg);color:var(--text);width:100%;margin:7px 0}
+textarea{min-height:90px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{text-align:left;min-height:110px;padding:18px}
+.tile span{display:block;font-size:28px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.avatar{width:72px;height:72px;border:3px solid var(--accent);border-radius:50%;display:grid;place-items:center;font-size:36px;background:var(--bg);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.large{width:115px;height:115px;margin:15px auto;font-size:55px}
 .center{text-align:center}
-.gold{color:#facc15}
-.blue{color:#38bdf8}
-.purple{color:#c084fc}
-input,select{
- width:100%;
- padding:13px;
- border:1px solid #ffffff20;
- background:var(--bg);
- color:var(--text);
- border-radius:12px;
- margin:8px 0;
-}
-#toast{
- display:none;
- position:fixed;
- bottom:100px;
- left:50%;
- transform:translateX(-50%);
- background:#312e81;
- padding:15px 20px;
- border-radius:14px;
- z-index:50;
- width:max-content;
- max-width:90%;
-}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:10px;letter-spacing:2px}
+.tag{display:inline-block;padding:7px 12px;border-radius:20px;background:#ffffff0b;color:var(--accent);font-size:13px;margin:3px}
+.bar{height:9px;background:#ffffff12;border-radius:20px;overflow:hidden;margin:16px 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue))}
+nav{position:fixed;bottom:48px;left:0;right:0;z-index:20;background:var(--panel);display:flex;justify-content:center;padding:8px 0;border-top:1px solid #ffffff15}
+nav button{flex:1;max-width:150px;border:0;background:transparent;padding:10px 2px;font-size:11px;color:var(--muted)}
+nav span{display:block;font-size:23px;margin-bottom:5px}
+nav .active{color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:11px;letter-spacing:2px;padding:25px 0}
+#toast{position:fixed;bottom:135px;left:50%;transform:translateX(-50%);background:var(--accent);color:white;padding:14px 20px;border-radius:14px;z-index:100;display:none;max-width:90%;text-align:center}
+.bubble{padding:13px;border-radius:15px;background:var(--bg);margin:10px 0;overflow-wrap:anywhere}
+.mine{background:var(--accent);color:white;margin-left:20%}
+.gold{color:#eab308}.blue{color:#38bdf8}.purple{color:#c084fc}
+.danger{color:#fb7185}
+button:disabled{opacity:.55;cursor:default}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-
 <header>
- <div>
-  <div class="logo">VYBE</div>
-  <div class="small">CHAPTER I - GENESIS</div>
- </div>
- <button onclick="go('Wallet')">💎 <span id="balance">850</span></button>
+<div><div class="logo">VYBE</div><small>CHAPTER I — GENESIS</small></div>
+<button onclick="go('Wallet')" id="balance"></button>
 </header>
-
 <main id="app"></main>
-<nav id="navigation"></nav>
+<nav id="nav"></nav>
 <div id="toast" role="status"></div>
-
 <script>
-const icons={
- Home:'⌂',Discover:'🔎',Swipe:'♡',
- Rooms:'🎙',Chat:'💬',Feed:'▤',
- Quests:'🏆',Store:'🛍',Profile:'👤',
- Events:'📅',Wallet:'💎',Premium:'👑',
- Settings:'⚙',Menu:'☰'
+const KEY='vybe_evolution_v02';
+const defaults={
+ name:'VOID',username:'void',
+ bio:'Creating my own path. Beyond expectations.',
+ avatar:'🌌',photo:'',title:'The Pioneer',
+ level:47,xp:3900,coins:12500,crystals:850,essence:75,
+ theme:'Original',owned:[],equipped:'',
+ requests:[],passed:[],claimed:[],likes:[],
+ blocked:[],reports:[],messages:{},comments:{},
+ shortcuts:['Home','Discover','Rooms','Chat'],
+ communities:[],channels:{},posts:[],premium:'Free'
 };
-
-let shortcuts=['Home','Discover','Rooms','Chat'];
-let page='Home';
-let coins=12500;
-let crystals=850;
-let essence=75;
-let xp=3900;
-let level=47;
-let claimed=[];
-let owned=[];
-let friends=[];
-let messages=[];
-let swipeIndex=0;
-let selectedChat='Nova';
-let selectedRoom='';
-let selectedTheme='Original';
-let toastTimer;
-
-const people=[
+let S=JSON.parse(JSON.stringify(defaults));
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(saved) S={...S,...saved};
+}catch(e){}
+let page='Home',person='Nova',room='THE VOID',channel='general',swipe=0;
+let timer;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(S));return true}
+ catch(e){toast('Storage unavailable. Changes may not persist.');return false}
+}
+function toast(t){
+ $('toast').textContent=t;$('toast').style.display='block';
+ clearTimeout(timer);
+ timer=setTimeout(()=>$('toast').style.display='none',2600);
+}
+function update(t){const ok=save();render();if(ok&&t)toast(t)}
+function go(p){page=p;render();window.scrollTo(0,0)}
+const themes={
+ Original:['#090912','#151525','#9333ea','#38bdf8'],
+ Cyber:['#06141b','#102a35','#0891b2','#67e8f9'],
+ Inferno:['#180707','#351515','#c2410c','#fb923c'],
+ Nature:['#071710','#142d20','#15803d','#86efac'],
+ Royal:['#160d20','#30203d','#a16207','#fde047'],
+ Midnight:['#050a18','#111e35','#2563eb','#93c5fd']
+};
+const icons={Home:'⌂',Discover:'⌕',Swipe:'♡',Rooms:'◉',Chat:'☏',Feed:'▤',Quests:'☆',Store:'♧',Events:'◈',Profile:'◎',Wallet:'◇',Inventory:'▣',Premium:'♛',Settings:'⚙',Menu:'☰'};
+const profiles=[
  {name:'Nova',age:24,icon:'🌙',interests:'Gaming · Anime · Music',bio:'Always looking for new adventures.'},
  {name:'Luna',age:22,icon:'🌸',interests:'Art · Photography · Gaming',bio:'Creating my own little universe.'},
- {name:'Kai',age:25,icon:'⚡',interests:'Fitness · Gaming · Travel',bio:'Good vibes and great conversations.'},
- {name:'Raven',age:23,icon:'🦋',interests:'Music · Anime · Movies',bio:'Life is better with good company.'}
+ {name:'Kai',age:25,icon:'⚡',interests:'Fitness · Gaming · Travel',bio:'One adventure at a time.'},
+ {name:'Raven',age:23,icon:'🦋',interests:'Music · Writing · Anime',bio:'Find beauty in the unexpected.'}
 ];
-
 const quests=[
- {name:'Daily Discovery',desc:'Explore a new interest',reward:50},
- {name:'Weekly Explorer',desc:'Try different activities',reward:250},
- {name:'Monthly Evolution',desc:'Complete personal challenges',reward:1000},
- {name:'Creative Identity',desc:'Customize your profile',reward:150},
- {name:'Community Spirit',desc:'Join a creative challenge',reward:500},
- {name:'Genesis Event',desc:'Explore the prototype',reward:2500}
+ ['daily','Daily Discovery','Explore a new interest',50,100],
+ ['weekly','Weekly Explorer','Try different activities',250,500],
+ ['monthly','Monthly Evolution','Complete personal challenges',1000,1500],
+ ['genesis','Genesis Explorer','Celebrate Chapter I',500,750]
 ];
-
-const products=[
- {name:'Galaxy Frame',rarity:'Epic',color:'#a855f7',price:500,currency:'coins',icon:'🌌'},
- {name:'Inferno Theme',rarity:'Legendary',color:'#eab308',price:150,currency:'crystals',icon:'🔥'},
- {name:'Celestial Aura',rarity:'Mythic',color:'#ef4444',price:25,currency:'essence',icon:'✨'},
- {name:'Cyber Frame',rarity:'Rare',color:'#38bdf8',price:350,currency:'coins',icon:'⚡'},
- {name:'Royal Crown',rarity:'Exotic',color:'#ec4899',price:300,currency:'crystals',icon:'👑'},
- {name:'Genesis Emblem',rarity:'Founder',color:'#22d3ee',price:0,currency:'coins',icon:'💠'}
+const items=[
+ ['galaxy','🌌','Galaxy Frame','Epic',500,'coins'],
+ ['inferno','🔥','Inferno Theme','Legendary',150,'crystals'],
+ ['celestial','✨','Celestial Aura','Mythic',25,'essence'],
+ ['cyber','⚡','Cyber Frame','Rare',300,'coins'],
+ ['royal','👑','Royal Theme','Legendary',200,'crystals'],
+ ['nature','🌿','Nature Frame','Uncommon',200,'coins']
 ];
-
-function notify(text){
- const t=document.getElementById('toast');
- t.textContent=text;
- t.style.display='block';
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>t.style.display='none',2600);
+function applyTheme(){
+ const t=themes[S.theme]||themes.Original;
+ ['--bg','--panel','--accent','--blue'].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]));
 }
-
-function tile(name,desc){
- return `<button class="tile" onclick="go('${name}')">
- <span>${icons[name]}</span><b>${name}</b>
- <p class="small">${desc}</p></button>`;
+function avatar(large=false){
+ const item=items.find(i=>i[0]===S.equipped);
+ const colors={galaxy:'#a855f7',celestial:'#eab308',cyber:'#38bdf8',nature:'#22c55e'};
+ return `<div class="avatar ${large?'large':''}" style="border-color:${colors[S.equipped]||'var(--accent)'};${S.equipped==='celestial'?'box-shadow:0 0 25px #eab308':''}">${S.photo?`<img alt="Profile avatar" src="${esc(S.photo)}">`:esc(S.avatar)}</div>`;
 }
-
-function renderNav(){
- document.getElementById('navigation').innerHTML=
- [...shortcuts,'Menu'].map(n=>
- `<button class="${page===n?'active':''}" onclick="go('${n}')">
- <span>${icons[n]}</span>${n}</button>`).join('');
+function xpbar(){
+ return `<div class="bar"><div style="width:${Math.min(100,S.xp/5000*100)}%"></div></div><small>${S.xp} / 5000 XP</small>`;
 }
-
-function go(name){
- page=name;
- render();
- window.scrollTo(0,0);
-}
-
+function tile(n){return `<button class="tile" onclick="go('${n}')"><span>${icons[n]||'◇'}</span><b>${n}</b></button>`}
 function render(){
- let html='';
- document.getElementById('balance').textContent=crystals;
-
- if(page==='Home'){
- html=`
- <div class="hero">
- <div class="small">WELCOME TO CHAPTER I</div>
- <h1>GENESIS</h1>
- <p>Connect. Express. Evolve.</p>
- <button class="primary" onclick="go('Discover')">Discover your VYBE →</button>
- </div>
- <div class="card">
- <div class="row">
- <div class="avatar">🌌</div>
- <div style="flex:1"><h3>Welcome, VOID</h3>
- <div class="purple">Level ${level} · Gold</div></div>
- </div>
- <div class="progress"><div style="width:${xp/50}%"></div></div>
- <div class="small">${xp} / 5000 XP</div>
- </div>
- <h2>Explore VYBE</h2>
- <div class="grid">
- ${tile('Discover','Find your people')}
- ${tile('Swipe','Make connections')}
- ${tile('Rooms','Find your community')}
- ${tile('Chat','Stay connected')}
- ${tile('Quests','Evolve your identity')}
- ${tile('Store','Express yourself')}
- ${tile('Feed','See what is new')}
- ${tile('Events','Explore Genesis')}
- </div>`;
- }
-
- if(page==='Discover'){
- html='<h1>Discover</h1><p>Find your people. Your way.</p>';
- html+=`<input id="search" placeholder="Search demo profiles..." oninput="filterPeople()">`;
- html+='<div id="people">';
- people.forEach((p,i)=>{
- html+=`<div class="card person" data-search="${p.name} ${p.interests}">
- <div class="row">
- <div class="avatar">${p.icon}</div>
- <div style="flex:1"><h3>${p.name}, ${p.age}</h3>
- <div class="small">${p.interests}</div></div>
- </div><p>${p.bio}</p>
- <button class="primary" onclick="addFriend(${i})">${friends.includes(p.name)?'Request sent':'Add friend'}</button>
- </div>`;
- });
- html+='</div>';
- }
-
- if(page==='Swipe'){
- const p=people[swipeIndex%people.length];
- html=`<h1>Swipe</h1><p>Friendship discovery · Adult demo</p>
- <div class="card center" style="padding:35px 20px">
- <div class="avatar large-avatar">${p.icon}</div>
- <h1>${p.name}, ${p.age}</h1>
- <span class="tag">${p.interests}</span>
- <p>${p.bio}</p>
- <div class="grid">
- <button onclick="swipe(false)">✕ Pass</button>
- <button class="primary" onclick="swipe(true)">♡ Connect</button>
- </div></div>`;
- }
-
- if(page==='Profile'){
- html=`<div class="hero center">
- <div class="avatar large-avatar">🌌</div>
- <h1>VOID</h1>
- <div class="purple">The Pioneer</div>
- <p>@void · Level ${level}</p>
- <span class="tag">GENESIS</span>
- <span class="tag">FOUNDER</span>
- <div class="progress"><div style="width:${xp/50}%"></div></div>
- <div class="small">${xp} / 5000 XP</div>
- </div>
- <div class="card center">
- <p>Creating my own path. Beyond expectations.</p>
- <div class="grid">
- <div><h2>${friends.length}</h2>Demo requests</div>
- <div><h2>${claimed.length}</h2>Quests claimed</div>
- </div></div>
- <div class="card">
- <h3>Achievements</h3>
- <span class="tag">🏆 Pioneer</span>
- <span class="tag">💠 Founder</span>
- </div>
- <button class="primary" onclick="go('Settings')">Customize profile</button>`;
- }
-
- if(page==='Rooms'){
- html='<h1>Communities</h1><p>Find somewhere to belong.</p>';
- ['THE VOID','Anime Universe','Gaming Lounge','Creative Minds'].forEach((n,i)=>{
- html+=`<div class="card">
- <div class="row"><div class="avatar">${['🎮','🌸','⚡','🎨'][i]}</div>
- <div style="flex:1"><h3>${n}</h3><div class="small">Demo community</div></div></div>
- <p>Text channels · Voice rooms · Community quests</p>
- <button onclick="openRoom('${n}')">Explore community →</button>
- </div>`;
- });
- }
-
- if(page==='Community'){
- html=`<button onclick="go('Rooms')">← Communities</button>
- <div class="hero"><h1>${selectedRoom}</h1>
- <span class="tag">Level 42 · Platinum</span></div>
- <div class="card"><h3>Text channels</h3>
- <p># welcome</p><p># general</p><p># gaming</p><p># music</p></div>
- <div class="card"><h3>Voice rooms</h3>
- <p>🎙 The Lounge</p><p>🎙 Gaming Room</p>
- <div class="small">Voice connection is not implemented.</div></div>
- <div class="card"><h3>Community Quests</h3>
- <p>Explore the Genesis prototype.</p></div>`;
- }
-
- if(page==='Chat'){
- html='<h1>Messages</h1><p>Simulated conversations</p>';
- people.forEach(p=>{
- html+=`<button style="margin:3px" onclick="openChat('${p.name}')">${p.icon} ${p.name}</button>`;
- });
- html+=`<div class="card" style="margin-top:16px">
- <h3>${selectedChat}</h3>
- <p>Hey! Welcome to VYBE.</p>
- <div id="messages"></div>
- <form onsubmit="sendMessage(event)">
- <input id="message" maxlength="300" placeholder="Write a demo message..." required>
- <button class="primary">Send</button>
- </form></div>`;
- }
-
- if(page==='Quests'){
- html='<h1>Quest Center</h1><p>Your evolution. Your pace.</p>';
- quests.forEach((q,i)=>{
- html+=`<div class="card">
- <div class="row"><h3>${q.name}</h3><b class="purple">+${q.reward} XP</b></div>
- <p>${q.desc}</p>
- <button ${claimed.includes(i)?'disabled':''} onclick="claim(${i})">
- ${claimed.includes(i)?'✓ Claimed':'Test reward'}</button>
- </div>`;
- });
- }
-
- if(page==='Wallet'){
- html=`<h1>Wallet</h1>
- <div class="card"><div class="gold">🪙 VYBE Coins</div><h1>${coins.toLocaleString()}</h1><p>Standard Currency</p></div>
- <div class="card"><div class="blue">💎 VYBE Crystals</div><h1>${crystals}</h1><p>Premium Currency</p></div>
- <div class="card"><div class="purple">✨ VYBE Essence</div><h1>${essence}</h1><p>Prestige Currency</p></div>
- <button class="primary" onclick="go('Store')">Visit Store</button>
- <p>All balances are fictional.</p>`;
- }
-
- if(page==='Store'){
- html='<h1>Cosmetic Store</h1><p>Express your identity.</p><div class="grid">';
- products.forEach((p,i)=>{
- html+=`<div class="card center" style="border-color:${p.color}55">
- <div style="font-size:48px;padding:20px 0">${p.icon}</div>
- <div style="color:${p.color};font-size:12px">${p.rarity}</div>
- <h3>${p.name}</h3>
- <p>${p.price} ${p.currency}</p>
- <button onclick="buy(${i})">${owned.includes(i)?'Owned':'Unlock'}</button>
- </div>`;
- });
- html+='</div><p>Demo purchases only. No real money.</p>';
- }
-
- if(page==='Premium'){
- html='<h1>VYBE Premium</h1><p>Choose your experience.</p>';
- ['PLUS','PRO','ULTIMATE'].forEach((n,i)=>{
- html+=`<div class="card">
- <h2 style="color:${['#38bdf8','#a855f7','#eab308'][i]}">VYBE ${n}</h2>
- <h1>${[29,59,99][i]} SEK <span class="small">/ month</span></h1>
- <p>Ad-free experience<br>Exclusive customization<br>${[100,300,600][i]} monthly Crystals</p>
- <button class="primary" onclick="notify('Preview only. No subscription created.')">Preview membership</button>
- </div>`;
- });
- }
-
- if(page==='Feed'){
- html=`<h1>Social Feed</h1>
- <div class="card"><h3>💠 VYBE Official</h3>
- <div class="small">Chapter I</div>
- <p>Welcome to GENESIS. Your journey begins here.</p>
- <button onclick="this.textContent='♡ Liked'">♡ Like</button></div>
- <div class="card"><h3>🌙 Nova</h3>
- <p>Anyone else excited about the Genesis chapter?</p>
- <button onclick="this.textContent='♡ Liked'">♡ Like</button></div>`;
- }
-
- if(page==='Events'){
- html=`<h1>Events</h1>
- <div class="hero"><div class="small">CHAPTER I</div>
- <h1>GENESIS</h1><p>The beginning of something greater.</p>
- <button class="primary" onclick="go('Quests')">Explore event quests</button></div>`;
- }
-
- if(page==='Settings'){
- html=`<h1>Settings</h1>
- <div class="card"><h3>App theme</h3>
- <div class="grid" style="margin-top:12px">
- ${['Original','Cyber','Inferno','Nature','Royal','Midnight'].map(n=>`<button onclick="theme('${n}')">${n}${selectedTheme===n?' ✓':''}</button>`).join('')}
- </div></div>
- <div class="card"><h3>Custom Navigation</h3>
- <p>Choose four unique shortcuts. Menu is always available.</p>
- ${shortcuts.map((n,i)=>`<select id="slot${i}">${Object.keys(icons).filter(k=>k!=='Menu').map(k=>`<option ${k===n?'selected':''}>${k}</option>`).join('')}</select>`).join('')}
- <button class="primary" onclick="saveNav()">Save navigation</button></div>
- <div class="card"><h3>Safety & Privacy</h3>
- <p>This prototype contains fictional adult profiles. No real accounts, messages, payments or location sharing.</p>
- <p>Reporting, blocking and age verification must be implemented before public release.</p>
- </div>`;
- }
-
- if(page==='Menu'){
- html='<h1>Explore VYBE</h1><div class="grid">';
- Object.keys(icons).filter(n=>n!=='Menu').forEach(n=>{
- html+=tile(n,'Open '+n);
- });
- html+='</div>';
- }
-
- document.getElementById('app').innerHTML=html+
- '<footer>VYBE V0.1 · PROTOTYPE<br><br>A NOVEXARYN PRODUCT</footer>';
- renderNav();
- if(page==='Chat')renderMessages();
+ applyTheme();
+ $('balance').textContent='💎 '+S.crystals.toLocaleString();
+ $('nav').innerHTML=[...S.shortcuts,'Menu'].map(n=>`<button class="${page===n?'active':''}" onclick="go('${n}')"><span>${icons[n]}</span>${n}</button>`).join('');
+ const views={Home:home,Discover:discover,Swipe:swipes,Rooms:rooms,Community:community,Chat:chat,Feed:feed,Quests:questView,Store:store,Wallet:wallet,Inventory:inventory,Profile:profile,EditProfile:editProfile,Premium:premium,Events:events,Settings:settings,Menu:menu};
+ $('app').innerHTML=(views[page]||home)()+`<footer>VYBE V0.2 · THE EVOLUTION<br><br>A NOVEXARYN PRODUCT<br><br>LOCAL DEMO</footer>`;
 }
-
-function filterPeople(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.person').forEach(el=>{
- el.style.display=el.dataset.search.toLowerCase().includes(q)?'':'none';
- });
+function home(){
+ return `<section class="hero"><small>WELCOME TO CHAPTER I</small><h1>GENESIS</h1><p>Connect. Express. Evolve.</p><button class="primary" onclick="go('Discover')">Discover your VYBE →</button></section>
+ <div class="card"><div class="row">${avatar()}<div><h2>Welcome, ${esc(S.name)}</h2><small>Level ${S.level} · ${esc(S.title)}</small></div></div>${xpbar()}</div>
+ <h2>Explore VYBE</h2><div class="grid">${['Discover','Swipe','Rooms','Chat','Quests','Store','Feed','Events','Inventory','Profile'].map(tile).join('')}</div>`;
 }
-
-function addFriend(i){
- const n=people[i].name;
- if(!friends.includes(n))friends.push(n);
- notify('Demo request sent to '+n);
- render();
+function menu(){
+ return `<h1>Explore</h1><div class="grid">${Object.keys(icons).filter(n=>n!=='Menu').map(tile).join('')}</div>`;
 }
-
-function swipe(like){
- if(like){
- const n=people[swipeIndex%people.length].name;
- if(!friends.includes(n))friends.push(n);
- notify('Demo connection request sent!');
- }
- swipeIndex++;
- render();
+function profileCard(p){
+ return `<div class="card"><div class="row"><div class="avatar">${p.icon}</div><div><h2>${p.name}, ${p.age}</h2><small>${p.interests}</small></div></div><p>${p.bio}</p><div class="row"><button class="primary" onclick="request('${p.name}')" ${S.requests.includes(p.name)?'disabled':''}>${S.requests.includes(p.name)?'Request sent':'Add friend'}</button><button onclick="block('${p.name}')">Block</button><button onclick="report('${p.name}')">Report</button></div></div>`;
 }
-
-function openRoom(n){
- selectedRoom=n;
- go('Community');
+function discover(){
+ return `<h1>Discover</h1><p>Find your people. Your way.</p><input placeholder="Search demo profiles..." oninput="filterProfiles(this.value)"><div id="results">${profiles.filter(p=>!S.blocked.includes(p.name)).map(profileCard).join('')}</div>`;
 }
-
-function openChat(n){
- selectedChat=n;
- render();
+function filterProfiles(q){
+ $('results').innerHTML=profiles.filter(p=>!S.blocked.includes(p.name)&&(p.name+' '+p.interests+' '+p.bio).toLowerCase().includes(q.toLowerCase())).map(profileCard).join('')||'<p>No profiles found.</p>';
 }
-
-function sendMessage(e){
- e.preventDefault();
- const input=document.getElementById('message');
- if(!input.value.trim())return;
- messages.push({to:selectedChat,text:input.value.trim()});
- input.value='';
- renderMessages();
- notify('Message simulated locally');
+function request(n){
+ if(!S.requests.includes(n))S.requests.push(n);
+ update('Demo request sent!');
 }
-
-function renderMessages(){
- const area=document.getElementById('messages');
- if(!area)return;
- area.replaceChildren();
- messages.filter(m=>m.to===selectedChat).forEach(m=>{
- const p=document.createElement('p');
- p.textContent='You: '+m.text;
- p.style.color='#c084fc';
- area.appendChild(p);
- });
+function swipes(){
+ const available=profiles.filter(p=>!S.blocked.includes(p.name)&&!S.passed.includes(p.name)&&!S.requests.includes(p.name));
+ const p=available[0];
+ return `<h1>Swipe</h1><p>Friendship discovery · Adult demo</p>${p?`<div class="card center" id="swipeCard"><div class="avatar large">${p.icon}</div><h1>${p.name}, ${p.age}</h1><span class="tag">${p.interests}</span><p>${p.bio}</p><div class="grid"><button onclick="pass('${p.name}')">× Pass</button><button class="primary" onclick="request('${p.name}')">♡ Connect</button></div></div>`:`<div class="card">All demo profiles explored.<br><br><button onclick="S.passed=[];update()">Reset passed profiles</button></div>`}`;
 }
-
-function claim(i){
- if(claimed.includes(i))return;
- claimed.push(i);
- xp+=quests[i].reward;
- coins+=quests[i].reward*2;
- while(xp>=5000){xp-=5000;level++}
- notify('Demo reward claimed!');
- render();
+function pass(n){if(!S.passed.includes(n))S.passed.push(n);update()}
+let startX=0;
+document.addEventListener('touchstart',e=>{if(e.target.closest('#swipeCard'))startX=e.changedTouches[0].clientX;else startX=null},{passive:true});
+document.addEventListener('touchend',e=>{
+ if(startX===null||page!=='Swipe')return;
+ const dx=e.changedTouches[0].clientX-startX;startX=null;
+ const p=profiles.find(p=>!S.blocked.includes(p.name)&&!S.passed.includes(p.name)&&!S.requests.includes(p.name));
+ if(p&&dx>100)request(p.name);
+ if(p&&dx< -100)pass(p.name);
+},{passive:true});
+function rooms(){
+ return `<h1>Communities</h1><p>Find where you belong.</p><div class="hero"><h1>THE VOID</h1><span class="tag">Level 42 · Platinum</span><br><br><button class="primary" onclick="openRoom('THE VOID')">Enter community</button></div>
+ ${S.communities.map((n,i)=>`<div class="card"><h2>${esc(n)}</h2><button onclick="openRoom(S.communities[${i}])">Open</button></div>`).join('')}
+ <div class="card"><h2>Create community</h2><input id="roomName" maxlength="40" placeholder="Community name"><button class="primary" onclick="createRoom()">Create</button></div>`;
 }
-
-function buy(i){
- if(owned.includes(i)){notify('Already owned');return}
- const p=products[i];
- let balance=p.currency==='coins'?coins:p.currency==='crystals'?crystals:essence;
- if(balance<p.price){notify('Not enough currency');return}
- if(p.currency==='coins')coins-=p.price;
- if(p.currency==='crystals')crystals-=p.price;
- if(p.currency==='essence')essence-=p.price;
- owned.push(i);
- notify(p.name+' unlocked!');
- render();
+function createRoom(){
+ const n=$('roomName').value.trim();
+ if(!n||S.communities.includes(n)||n==='THE VOID')return toast('Choose a unique name.');
+ S.communities.push(n);update('Community created!');
 }
-
-function theme(name){
- const colors={
- Original:['#090912','#151525','#a855f7'],
- Cyber:['#06141b','#102b35','#22d3ee'],
- Inferno:['#190909','#321414','#f97316'],
- Nature:['#081710','#142b20','#22c55e'],
- Royal:['#171205','#302510','#eab308'],
- Midnight:['#05070d','#101725','#6366f1']
- };
- const c=colors[name];
- document.documentElement.style.setProperty('--bg',c[0]);
- document.documentElement.style.setProperty('--panel',c[1]);
- document.documentElement.style.setProperty('--accent',c[2]);
- selectedTheme=name;
- render();
- notify(name+' theme applied');
+function openRoom(n){room=n;channel='general';go('Community')}
+function community(){
+ const k=room+' / '+channel;
+ return `<button onclick="go('Rooms')">← Communities</button><h1>${esc(room)}</h1><div class="card"><h2>Text channels</h2><div class="row">${['welcome','general','gaming','music'].map(c=>`<button onclick="channel='${c}';render()"># ${c}</button>`).join('')}</div><h2># ${channel}</h2>${(S.channels[k]||[]).map(m=>`<div class="bubble">${esc(m)}</div>`).join('')}<input id="channelMsg" maxlength="500" placeholder="Local demo message"><button class="primary" onclick="sendChannel()">Send</button></div><div class="card"><h2>Voice rooms</h2><p>The Lounge · Gaming Room</p><small>Voice connection is not implemented.</small></div>`;
 }
-
+function sendChannel(){
+ const m=$('channelMsg').value.trim();if(!m)return;
+ const k=room+' / '+channel;
+ (S.channels[k]??=[]).push(m);update();
+}
+function chat(){
+ const available=profiles.filter(p=>!S.blocked.includes(p.name));
+ if(!available.some(p=>p.name===person))person=available[0]?.name||'';
+ return `<h1>Messages</h1><p>Simulated conversations</p><div class="row">${available.map(p=>`<button onclick="person='${p.name}';render()">${p.icon} ${p.name}</button>`).join('')}</div><br>${person?`<div class="card"><h2>${person}</h2><div class="bubble">Hey! Welcome to VYBE.</div>${(S.messages[person]||[]).map(m=>`<div class="bubble mine">${esc(m.text)}<br><small style="color:white">${esc(m.time)}</small></div>`).join('')}<input id="message" maxlength="500" placeholder="Write a demo message..."><button class="primary" onclick="sendMessage()">Send</button></div>`:'<p>No available conversations.</p>'}`;
+}
+function sendMessage(){
+ const text=$('message').value.trim();if(!text)return;
+ (S.messages[person]??=[]).push({text,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});update();
+}
+function questView(){
+ return `<h1>Quest Center</h1><p>Your evolution. Your pace.</p>${quests.map(q=>`<div class="card"><div class="row"><h2 style="flex:1">${q[1]}</h2><b class="purple">+${q[3]} XP</b></div><p>${q[2]}</p><small>🪙 +${q[4]} Coins</small><br><br><button onclick="claim('${q[0]}')" ${S.claimed.includes(q[0])?'disabled':''}>${S.claimed.includes(q[0])?'✓ Claimed':'Test reward'}</button></div>`).join('')}`;
+}
+function claim(id){
+ const q=quests.find(q=>q[0]===id);
+ if(!q||S.claimed.includes(id))return;
+ S.claimed.push(id);S.xp+=q[3];S.coins+=q[4];
+ while(S.xp>=5000){S.xp-=5000;S.level++}
+ update('Reward claimed!');
+}
+function store(){
+ return `<h1>Cosmetic Store</h1><p>Express your identity.</p><div class="grid">${items.map(i=>`<div class="card center"><div style="font-size:45px">${i[1]}</div><span class="tag">${i[3]}</span><h2>${i[2]}</h2><p>${i[4]} ${i[5]}</p><button onclick="buy('${i[0]}')" ${S.owned.includes(i[0])?'disabled':''}>${S.owned.includes(i[0])?'Owned':'Unlock'}</button></div>`).join('')}</div><button class="primary" onclick="go('Inventory')">Open inventory</button>`;
+}
+function buy(id){
+ const i=items.find(i=>i[0]===id);
+ if(!i||S.owned.includes(id))return;
+ if(S[i[5]]<i[4])return toast('Not enough currency.');
+ S[i[5]]-=i[4];S.owned.push(id);update(i[2]+' unlocked!');
+}
+function inventory(){
+ return `<h1>Inventory</h1><p>Your cosmetic collection.</p>${S.owned.length?items.filter(i=>S.owned.includes(i[0])).map(i=>`<div class="card"><div class="row"><span style="font-size:35px">${i[1]}</span><div><h2>${i[2]}</h2><small>${i[3]}</small></div></div><br><button onclick="equip('${i[0]}')">${S.equipped===i[0]?'Equipped':'Equip'}</button></div>`).join(''):'<div class="card">No cosmetics owned yet.</div>'}<button onclick="go('Store')">Visit store</button>`;
+}
+function equip(id){
+ if(!S.owned.includes(id))return;
+ S.equipped=id;
+ if(id==='inferno')S.theme='Inferno';
+ if(id==='royal')S.theme='Royal';
+ update('Cosmetic equipped!');
+}
+function wallet(){
+ return `<h1>Wallet</h1>${[['Coins','coins','🪙','Standard Currency','gold'],['Crystals','crystals','💎','Premium Currency','blue'],['Essence','essence','✨','Prestige Currency','purple']].map(i=>`<div class="card"><div class="${i[4]}">${i[2]} VYBE ${i[0]}</div><h1>${S[i[1]].toLocaleString('sv-SE')}</h1><p>${i[3]}</p></div>`).join('')}<small>Demo currency only. No monetary value.</small>`;
+}
+function profile(){
+ return `<div class="hero center">${avatar(true)}<h1>${esc(S.name)}</h1><p class="purple">${esc(S.title)}</p><p>@${esc(S.username)} · Level ${S.level}</p><span class="tag">GENESIS</span><span class="tag">FOUNDER</span>${xpbar()}</div><div class="card center"><p>${esc(S.bio)}</p><div class="grid"><div><h2>${S.requests.length}</h2><small>Demo requests</small></div><div><h2>${S.claimed.length}</h2><small>Quests claimed</small></div></div></div><div class="card"><h2>Achievements</h2><span class="tag">🏆 Pioneer</span><span class="tag">💠 Founder</span>${S.owned.length?'<span class="tag">Collector</span>':''}</div><div class="row"><button class="primary" onclick="go('EditProfile')">Customize profile</button><button onclick="go('Inventory')">Inventory</button></div>`;
+}
+function editProfile(){
+ return `<h1>Customize profile</h1><div class="card">${avatar(true)}<label>Display name<input id="displayName" maxlength="30" value="${esc(S.name)}"></label><label>Username<input id="username" maxlength="25" value="${esc(S.username)}"></label><label>Bio<textarea id="bio" maxlength="200">${esc(S.bio)}</textarea></label><label>Title<select id="title">${['The Pioneer','The Explorer','The Creator','The Founder'].map(t=>`<option ${S.title===t?'selected':''}>${t}</option>`).join('')}</select></label><label>Avatar emoji<input id="avatar" maxlength="12" value="${esc(S.avatar)}"></label><label>Local profile image<input type="file" accept="image/png,image/jpeg,image/webp" onchange="loadPhoto(this)"></label><small>Use a fictional or non-personal image for testing.</small><br><br><button onclick="S.photo='';update('Image removed')">Remove image</button><br><br><button class="primary" onclick="saveProfile()">Save profile</button></div>`;
+}
+function loadPhoto(input){
+ const f=input.files[0];if(!f)return;
+ if(f.size>500000||!['image/png','image/jpeg','image/webp'].includes(f.type))return toast('Use a JPG, PNG or WebP under 500 KB.');
+ const r=new FileReader();r.onload=()=>{S.photo=r.result;save();toast('Local image selected')};r.readAsDataURL(f);
+}
+function saveProfile(){
+ const n=$('displayName').value.trim(),u=$('username').value.trim();
+ if(!n||!/^[a-zA-Z0-9_]{2,25}$/.test(u))return toast('Enter a valid name and username.');
+ S.name=n;S.username=u;S.bio=$('bio').value;S.title=$('title').value;S.avatar=$('avatar').value||'🌌';
+ const ok=save();go('Profile');if(ok)toast('Profile saved!');
+}
+function feed(){
+ const posts=[...S.posts,{id:'official',name:'VYBE Official',text:'Welcome to GENESIS. Your journey begins here.'},{id:'nova',name:'Nova',text:'Anyone else excited about the Genesis chapter?'}].filter(p=>!S.blocked.includes(p.name));
+ return `<h1>Social Feed</h1><div class="card"><textarea id="postText" maxlength="500" placeholder="Share something with your local demo feed..."></textarea><button class="primary" onclick="publish()">Create post</button></div>${posts.map(p=>`<div class="card"><h2>${esc(p.name)}</h2><p style="overflow-wrap:anywhere">${esc(p.text)}</p><div class="row"><button onclick="like('${p.id}')">${S.likes.includes(p.id)?'♥ Liked':'♡ Like'}</button>${p.own?`<button onclick="deletePost('${p.id}')">Delete</button>`:''}</div>${(S.comments[p.id]||[]).map(c=>`<div class="bubble">${esc(c)}</div>`).join('')}<input id="comment-${p.id}" maxlength="300" placeholder="Write a comment"><button onclick="comment('${p.id}')">Comment</button></div>`).join('')}`;
+}
+function publish(){
+ const text=$('postText').value.trim();if(!text)return;
+ S.posts.unshift({id:'p'+Date.now(),name:S.name,text,own:true});update('Local post created!');
+}
+function like(id){
+ S.likes=S.likes.includes(id)?S.likes.filter(x=>x!==id):[...S.likes,id];update();
+}
+function comment(id){
+ const t=$('comment-'+id).value.trim();if(!t)return;
+ (S.comments[id]??=[]).push(t);update();
+}
+function deletePost(id){
+ S.posts=S.posts.filter(p=>p.id!==id);delete S.comments[id];S.likes=S.likes.filter(x=>x!==id);update();
+}
+function premium(){
+ return `<h1>VYBE Premium</h1><p>Choose your experience.</p><div class="card">Current demo membership: ${esc(S.premium)}</div>${[['PLUS',29,100,'Exclusive themes'],['PRO',59,300,'Advanced profile customization'],['ULTIMATE',99,600,'Exclusive cosmetic collection']].map(i=>`<div class="card"><h2 class="purple">VYBE ${i[0]}</h2><h1>${i[1]} SEK <small>/ month</small></h1><p>Ad-free experience<br>${i[3]}<br>${i[2]} monthly Crystals</p><button class="primary" onclick="S.premium='${i[0]}';update('Demo membership selected. No payment.')">Preview membership</button></div>`).join('')}<small>Concept pricing. No purchases or subscriptions.</small><br><br><button onclick="S.premium='Free';update()">Reset membership</button>`;
+}
+function events(){
+ return `<h1>Events</h1><div class="hero"><small>CHAPTER I</small><h1>GENESIS</h1><p>The beginning of your evolution.</p><span class="tag">Prototype event</span><br><br><button class="primary" onclick="go('Quests')">Explore event quests</button></div><div class="card"><h2>Genesis Explorer</h2><p>500 XP · 750 Coins</p><button onclick="claim('genesis')" ${S.claimed.includes('genesis')?'disabled':''}>${S.claimed.includes('genesis')?'✓ Claimed':'Test event reward'}</button></div>`;
+}
+function settings(){
+ return `<h1>Settings</h1><div class="card"><h2>App theme</h2><div class="grid">${Object.keys(themes).map(t=>`<button onclick="S.theme='${t}';update('Theme saved')">${t}${S.theme===t?' ✓':''}</button>`).join('')}</div></div><div class="card"><h2>Custom Navigation</h2><p>Choose four unique shortcuts. Menu is always available.</p>${S.shortcuts.map((n,i)=>`<select id="nav${i}">${Object.keys(icons).filter(x=>x!=='Menu').map(x=>`<option ${n===x?'selected':''}>${x}</option>`).join('')}</select>`).join('')}<button class="primary" onclick="saveNav()">Save navigation</button></div><div class="card"><h2>Safety & Privacy</h2><p>Fictional adult profiles only. No real accounts, messages, payments or location sharing.</p><h2>Blocked profiles</h2>${S.blocked.map(n=>`<div class="row"><p>${esc(n)}</p><button onclick="unblock('${n}')">Unblock</button></div>`).join('')||'<p>No blocked profiles.</p>'}<p>Local demo reports: ${S.reports.length}</p><small>Real moderation, age assurance and privacy protections must be implemented before public release.</small></div><div class="card"><h2>Local data</h2><p>Progress is stored in this browser only.</p><button class="danger" onclick="resetDemo()">Reset all demo data</button></div>`;
+}
 function saveNav(){
- const next=[0,1,2,3].map(i=>document.getElementById('slot'+i).value);
- if(new Set(next).size!==4){
- notify('Choose four different shortcuts');
- return;
- }
- shortcuts=next;
- renderNav();
- notify('Navigation saved');
+ const n=[0,1,2,3].map(i=>$('nav'+i).value);
+ if(new Set(n).size!==4)return toast('Choose four different shortcuts.');
+ S.shortcuts=n;update('Navigation saved!');
 }
-
+function block(n){
+ if(!confirm('Block '+n+' in this local demo?'))return;
+ if(!S.blocked.includes(n))S.blocked.push(n);
+ update('Demo profile blocked.');
+}
+function unblock(n){S.blocked=S.blocked.filter(x=>x!==n);update('Profile unblocked.')}
+function report(n){
+ const reason=prompt('Demo report reason. Do not enter personal information.');
+ if(!reason?.trim())return;
+ S.reports.push({name:n,reason:reason.slice(0,300)});
+ update('Report stored locally. Not sent.');
+}
+function resetDemo(){
+ if(!confirm('Reset all local VYBE progress?'))return;
+ S=JSON.parse(JSON.stringify(defaults));save();go('Home');toast('Demo reset.');
+}
 render();
 </script>
 </body>
 </html>
-
