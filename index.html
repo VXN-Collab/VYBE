@@ -1,1 +1,614 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYBE - Genesis</title>
+<style>
+:root{
+ --bg:#090912;
+ --panel:#151525;
+ --accent:#a855f7;
+ --blue:#38bdf8;
+ --text:#f5f3ff;
+ --muted:#9895ad;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ padding-bottom:100px;
+}
+button,input,select{font:inherit}
+button{
+ cursor:pointer;
+ border:0;
+ border-radius:12px;
+ padding:12px 16px;
+ background:var(--panel);
+ color:var(--text);
+}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--blue)}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:var(--bg);
+ padding:18px;
+ border-bottom:1px solid #ffffff12;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:7px;
+ background:linear-gradient(120deg,var(--blue),var(--accent),#ec4899);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.small{font-size:12px;color:var(--muted)}
+main{max-width:750px;margin:auto;padding:18px}
+h1{font-size:27px;margin:12px 0}
+h2{font-size:19px;margin:24px 0 12px}
+h3{margin:8px 0}
+p{line-height:1.6;color:var(--muted)}
+.card{
+ background:var(--panel);
+ border:1px solid #ffffff0d;
+ border-radius:20px;
+ padding:18px;
+ margin-bottom:14px;
+}
+.hero{
+ padding:30px 22px;
+ background:linear-gradient(135deg,#251445,#14233e);
+ border:1px solid #a855f744;
+ border-radius:24px;
+ margin-bottom:20px;
+}
+.hero h1{font-size:36px;letter-spacing:3px}
+.primary{
+ background:linear-gradient(120deg,var(--accent),#6366f1);
+ color:white;
+ font-weight:bold;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+.tile{
+ text-align:left;
+ min-height:110px;
+ border:1px solid #ffffff10;
+}
+.tile span{display:block;font-size:26px;margin-bottom:12px}
+.row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.avatar{
+ width:60px;height:60px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#312e81,#a855f7);
+ border-radius:50%;
+ font-size:28px;
+ flex-shrink:0;
+}
+.large-avatar{
+ width:100px;height:100px;
+ margin:10px auto;
+ font-size:48px;
+ border:3px solid var(--accent);
+}
+.progress{
+ height:7px;
+ background:#ffffff15;
+ border-radius:10px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress div{
+ height:100%;
+ background:linear-gradient(90deg,var(--accent),var(--blue));
+}
+nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ display:flex;
+ justify-content:center;
+ background:var(--panel);
+ border-top:1px solid #ffffff15;
+ padding:10px 4px max(12px,env(safe-area-inset-bottom));
+ z-index:20;
+}
+nav button{
+ flex:1;
+ max-width:140px;
+ background:transparent;
+ font-size:10px;
+ padding:7px 2px;
+ color:var(--muted);
+}
+nav button span{
+ display:block;
+ font-size:22px;
+ margin-bottom:5px;
+}
+nav button.active{color:var(--accent)}
+.tag{
+ display:inline-block;
+ padding:6px 10px;
+ background:#a855f720;
+ color:#c084fc;
+ border-radius:20px;
+ font-size:12px;
+ margin:3px;
+}
+.center{text-align:center}
+.gold{color:#facc15}
+.blue{color:#38bdf8}
+.purple{color:#c084fc}
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ffffff20;
+ background:var(--bg);
+ color:var(--text);
+ border-radius:12px;
+ margin:8px 0;
+}
+#toast{
+ display:none;
+ position:fixed;
+ bottom:100px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#312e81;
+ padding:15px 20px;
+ border-radius:14px;
+ z-index:50;
+ width:max-content;
+ max-width:90%;
+}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:10px;letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">VYBE</div>
+  <div class="small">CHAPTER I - GENESIS</div>
+ </div>
+ <button onclick="go('Wallet')">💎 <span id="balance">850</span></button>
+</header>
+
+<main id="app"></main>
+<nav id="navigation"></nav>
+<div id="toast" role="status"></div>
+
+<script>
+const icons={
+ Home:'⌂',Discover:'🔎',Swipe:'♡',
+ Rooms:'🎙',Chat:'💬',Feed:'▤',
+ Quests:'🏆',Store:'🛍',Profile:'👤',
+ Events:'📅',Wallet:'💎',Premium:'👑',
+ Settings:'⚙',Menu:'☰'
+};
+
+let shortcuts=['Home','Discover','Rooms','Chat'];
+let page='Home';
+let coins=12500;
+let crystals=850;
+let essence=75;
+let xp=3900;
+let level=47;
+let claimed=[];
+let owned=[];
+let friends=[];
+let messages=[];
+let swipeIndex=0;
+let selectedChat='Nova';
+let selectedRoom='';
+let selectedTheme='Original';
+let toastTimer;
+
+const people=[
+ {name:'Nova',age:24,icon:'🌙',interests:'Gaming · Anime · Music',bio:'Always looking for new adventures.'},
+ {name:'Luna',age:22,icon:'🌸',interests:'Art · Photography · Gaming',bio:'Creating my own little universe.'},
+ {name:'Kai',age:25,icon:'⚡',interests:'Fitness · Gaming · Travel',bio:'Good vibes and great conversations.'},
+ {name:'Raven',age:23,icon:'🦋',interests:'Music · Anime · Movies',bio:'Life is better with good company.'}
+];
+
+const quests=[
+ {name:'Daily Discovery',desc:'Explore a new interest',reward:50},
+ {name:'Weekly Explorer',desc:'Try different activities',reward:250},
+ {name:'Monthly Evolution',desc:'Complete personal challenges',reward:1000},
+ {name:'Creative Identity',desc:'Customize your profile',reward:150},
+ {name:'Community Spirit',desc:'Join a creative challenge',reward:500},
+ {name:'Genesis Event',desc:'Explore the prototype',reward:2500}
+];
+
+const products=[
+ {name:'Galaxy Frame',rarity:'Epic',color:'#a855f7',price:500,currency:'coins',icon:'🌌'},
+ {name:'Inferno Theme',rarity:'Legendary',color:'#eab308',price:150,currency:'crystals',icon:'🔥'},
+ {name:'Celestial Aura',rarity:'Mythic',color:'#ef4444',price:25,currency:'essence',icon:'✨'},
+ {name:'Cyber Frame',rarity:'Rare',color:'#38bdf8',price:350,currency:'coins',icon:'⚡'},
+ {name:'Royal Crown',rarity:'Exotic',color:'#ec4899',price:300,currency:'crystals',icon:'👑'},
+ {name:'Genesis Emblem',rarity:'Founder',color:'#22d3ee',price:0,currency:'coins',icon:'💠'}
+];
+
+function notify(text){
+ const t=document.getElementById('toast');
+ t.textContent=text;
+ t.style.display='block';
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.style.display='none',2600);
+}
+
+function tile(name,desc){
+ return `<button class="tile" onclick="go('${name}')">
+ <span>${icons[name]}</span><b>${name}</b>
+ <p class="small">${desc}</p></button>`;
+}
+
+function renderNav(){
+ document.getElementById('navigation').innerHTML=
+ [...shortcuts,'Menu'].map(n=>
+ `<button class="${page===n?'active':''}" onclick="go('${n}')">
+ <span>${icons[n]}</span>${n}</button>`).join('');
+}
+
+function go(name){
+ page=name;
+ render();
+ window.scrollTo(0,0);
+}
+
+function render(){
+ let html='';
+ document.getElementById('balance').textContent=crystals;
+
+ if(page==='Home'){
+ html=`
+ <div class="hero">
+ <div class="small">WELCOME TO CHAPTER I</div>
+ <h1>GENESIS</h1>
+ <p>Connect. Express. Evolve.</p>
+ <button class="primary" onclick="go('Discover')">Discover your VYBE →</button>
+ </div>
+ <div class="card">
+ <div class="row">
+ <div class="avatar">🌌</div>
+ <div style="flex:1"><h3>Welcome, VOID</h3>
+ <div class="purple">Level ${level} · Gold</div></div>
+ </div>
+ <div class="progress"><div style="width:${xp/50}%"></div></div>
+ <div class="small">${xp} / 5000 XP</div>
+ </div>
+ <h2>Explore VYBE</h2>
+ <div class="grid">
+ ${tile('Discover','Find your people')}
+ ${tile('Swipe','Make connections')}
+ ${tile('Rooms','Find your community')}
+ ${tile('Chat','Stay connected')}
+ ${tile('Quests','Evolve your identity')}
+ ${tile('Store','Express yourself')}
+ ${tile('Feed','See what is new')}
+ ${tile('Events','Explore Genesis')}
+ </div>`;
+ }
+
+ if(page==='Discover'){
+ html='<h1>Discover</h1><p>Find your people. Your way.</p>';
+ html+=`<input id="search" placeholder="Search demo profiles..." oninput="filterPeople()">`;
+ html+='<div id="people">';
+ people.forEach((p,i)=>{
+ html+=`<div class="card person" data-search="${p.name} ${p.interests}">
+ <div class="row">
+ <div class="avatar">${p.icon}</div>
+ <div style="flex:1"><h3>${p.name}, ${p.age}</h3>
+ <div class="small">${p.interests}</div></div>
+ </div><p>${p.bio}</p>
+ <button class="primary" onclick="addFriend(${i})">${friends.includes(p.name)?'Request sent':'Add friend'}</button>
+ </div>`;
+ });
+ html+='</div>';
+ }
+
+ if(page==='Swipe'){
+ const p=people[swipeIndex%people.length];
+ html=`<h1>Swipe</h1><p>Friendship discovery · Adult demo</p>
+ <div class="card center" style="padding:35px 20px">
+ <div class="avatar large-avatar">${p.icon}</div>
+ <h1>${p.name}, ${p.age}</h1>
+ <span class="tag">${p.interests}</span>
+ <p>${p.bio}</p>
+ <div class="grid">
+ <button onclick="swipe(false)">✕ Pass</button>
+ <button class="primary" onclick="swipe(true)">♡ Connect</button>
+ </div></div>`;
+ }
+
+ if(page==='Profile'){
+ html=`<div class="hero center">
+ <div class="avatar large-avatar">🌌</div>
+ <h1>VOID</h1>
+ <div class="purple">The Pioneer</div>
+ <p>@void · Level ${level}</p>
+ <span class="tag">GENESIS</span>
+ <span class="tag">FOUNDER</span>
+ <div class="progress"><div style="width:${xp/50}%"></div></div>
+ <div class="small">${xp} / 5000 XP</div>
+ </div>
+ <div class="card center">
+ <p>Creating my own path. Beyond expectations.</p>
+ <div class="grid">
+ <div><h2>${friends.length}</h2>Demo requests</div>
+ <div><h2>${claimed.length}</h2>Quests claimed</div>
+ </div></div>
+ <div class="card">
+ <h3>Achievements</h3>
+ <span class="tag">🏆 Pioneer</span>
+ <span class="tag">💠 Founder</span>
+ </div>
+ <button class="primary" onclick="go('Settings')">Customize profile</button>`;
+ }
+
+ if(page==='Rooms'){
+ html='<h1>Communities</h1><p>Find somewhere to belong.</p>';
+ ['THE VOID','Anime Universe','Gaming Lounge','Creative Minds'].forEach((n,i)=>{
+ html+=`<div class="card">
+ <div class="row"><div class="avatar">${['🎮','🌸','⚡','🎨'][i]}</div>
+ <div style="flex:1"><h3>${n}</h3><div class="small">Demo community</div></div></div>
+ <p>Text channels · Voice rooms · Community quests</p>
+ <button onclick="openRoom('${n}')">Explore community →</button>
+ </div>`;
+ });
+ }
+
+ if(page==='Community'){
+ html=`<button onclick="go('Rooms')">← Communities</button>
+ <div class="hero"><h1>${selectedRoom}</h1>
+ <span class="tag">Level 42 · Platinum</span></div>
+ <div class="card"><h3>Text channels</h3>
+ <p># welcome</p><p># general</p><p># gaming</p><p># music</p></div>
+ <div class="card"><h3>Voice rooms</h3>
+ <p>🎙 The Lounge</p><p>🎙 Gaming Room</p>
+ <div class="small">Voice connection is not implemented.</div></div>
+ <div class="card"><h3>Community Quests</h3>
+ <p>Explore the Genesis prototype.</p></div>`;
+ }
+
+ if(page==='Chat'){
+ html='<h1>Messages</h1><p>Simulated conversations</p>';
+ people.forEach(p=>{
+ html+=`<button style="margin:3px" onclick="openChat('${p.name}')">${p.icon} ${p.name}</button>`;
+ });
+ html+=`<div class="card" style="margin-top:16px">
+ <h3>${selectedChat}</h3>
+ <p>Hey! Welcome to VYBE.</p>
+ <div id="messages"></div>
+ <form onsubmit="sendMessage(event)">
+ <input id="message" maxlength="300" placeholder="Write a demo message..." required>
+ <button class="primary">Send</button>
+ </form></div>`;
+ }
+
+ if(page==='Quests'){
+ html='<h1>Quest Center</h1><p>Your evolution. Your pace.</p>';
+ quests.forEach((q,i)=>{
+ html+=`<div class="card">
+ <div class="row"><h3>${q.name}</h3><b class="purple">+${q.reward} XP</b></div>
+ <p>${q.desc}</p>
+ <button ${claimed.includes(i)?'disabled':''} onclick="claim(${i})">
+ ${claimed.includes(i)?'✓ Claimed':'Test reward'}</button>
+ </div>`;
+ });
+ }
+
+ if(page==='Wallet'){
+ html=`<h1>Wallet</h1>
+ <div class="card"><div class="gold">🪙 VYBE Coins</div><h1>${coins.toLocaleString()}</h1><p>Standard Currency</p></div>
+ <div class="card"><div class="blue">💎 VYBE Crystals</div><h1>${crystals}</h1><p>Premium Currency</p></div>
+ <div class="card"><div class="purple">✨ VYBE Essence</div><h1>${essence}</h1><p>Prestige Currency</p></div>
+ <button class="primary" onclick="go('Store')">Visit Store</button>
+ <p>All balances are fictional.</p>`;
+ }
+
+ if(page==='Store'){
+ html='<h1>Cosmetic Store</h1><p>Express your identity.</p><div class="grid">';
+ products.forEach((p,i)=>{
+ html+=`<div class="card center" style="border-color:${p.color}55">
+ <div style="font-size:48px;padding:20px 0">${p.icon}</div>
+ <div style="color:${p.color};font-size:12px">${p.rarity}</div>
+ <h3>${p.name}</h3>
+ <p>${p.price} ${p.currency}</p>
+ <button onclick="buy(${i})">${owned.includes(i)?'Owned':'Unlock'}</button>
+ </div>`;
+ });
+ html+='</div><p>Demo purchases only. No real money.</p>';
+ }
+
+ if(page==='Premium'){
+ html='<h1>VYBE Premium</h1><p>Choose your experience.</p>';
+ ['PLUS','PRO','ULTIMATE'].forEach((n,i)=>{
+ html+=`<div class="card">
+ <h2 style="color:${['#38bdf8','#a855f7','#eab308'][i]}">VYBE ${n}</h2>
+ <h1>${[29,59,99][i]} SEK <span class="small">/ month</span></h1>
+ <p>Ad-free experience<br>Exclusive customization<br>${[100,300,600][i]} monthly Crystals</p>
+ <button class="primary" onclick="notify('Preview only. No subscription created.')">Preview membership</button>
+ </div>`;
+ });
+ }
+
+ if(page==='Feed'){
+ html=`<h1>Social Feed</h1>
+ <div class="card"><h3>💠 VYBE Official</h3>
+ <div class="small">Chapter I</div>
+ <p>Welcome to GENESIS. Your journey begins here.</p>
+ <button onclick="this.textContent='♡ Liked'">♡ Like</button></div>
+ <div class="card"><h3>🌙 Nova</h3>
+ <p>Anyone else excited about the Genesis chapter?</p>
+ <button onclick="this.textContent='♡ Liked'">♡ Like</button></div>`;
+ }
+
+ if(page==='Events'){
+ html=`<h1>Events</h1>
+ <div class="hero"><div class="small">CHAPTER I</div>
+ <h1>GENESIS</h1><p>The beginning of something greater.</p>
+ <button class="primary" onclick="go('Quests')">Explore event quests</button></div>`;
+ }
+
+ if(page==='Settings'){
+ html=`<h1>Settings</h1>
+ <div class="card"><h3>App theme</h3>
+ <div class="grid" style="margin-top:12px">
+ ${['Original','Cyber','Inferno','Nature','Royal','Midnight'].map(n=>`<button onclick="theme('${n}')">${n}${selectedTheme===n?' ✓':''}</button>`).join('')}
+ </div></div>
+ <div class="card"><h3>Custom Navigation</h3>
+ <p>Choose four unique shortcuts. Menu is always available.</p>
+ ${shortcuts.map((n,i)=>`<select id="slot${i}">${Object.keys(icons).filter(k=>k!=='Menu').map(k=>`<option ${k===n?'selected':''}>${k}</option>`).join('')}</select>`).join('')}
+ <button class="primary" onclick="saveNav()">Save navigation</button></div>
+ <div class="card"><h3>Safety & Privacy</h3>
+ <p>This prototype contains fictional adult profiles. No real accounts, messages, payments or location sharing.</p>
+ <p>Reporting, blocking and age verification must be implemented before public release.</p>
+ </div>`;
+ }
+
+ if(page==='Menu'){
+ html='<h1>Explore VYBE</h1><div class="grid">';
+ Object.keys(icons).filter(n=>n!=='Menu').forEach(n=>{
+ html+=tile(n,'Open '+n);
+ });
+ html+='</div>';
+ }
+
+ document.getElementById('app').innerHTML=html+
+ '<footer>VYBE V0.1 · PROTOTYPE<br><br>A NOVEXARYN PRODUCT</footer>';
+ renderNav();
+ if(page==='Chat')renderMessages();
+}
+
+function filterPeople(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.person').forEach(el=>{
+ el.style.display=el.dataset.search.toLowerCase().includes(q)?'':'none';
+ });
+}
+
+function addFriend(i){
+ const n=people[i].name;
+ if(!friends.includes(n))friends.push(n);
+ notify('Demo request sent to '+n);
+ render();
+}
+
+function swipe(like){
+ if(like){
+ const n=people[swipeIndex%people.length].name;
+ if(!friends.includes(n))friends.push(n);
+ notify('Demo connection request sent!');
+ }
+ swipeIndex++;
+ render();
+}
+
+function openRoom(n){
+ selectedRoom=n;
+ go('Community');
+}
+
+function openChat(n){
+ selectedChat=n;
+ render();
+}
+
+function sendMessage(e){
+ e.preventDefault();
+ const input=document.getElementById('message');
+ if(!input.value.trim())return;
+ messages.push({to:selectedChat,text:input.value.trim()});
+ input.value='';
+ renderMessages();
+ notify('Message simulated locally');
+}
+
+function renderMessages(){
+ const area=document.getElementById('messages');
+ if(!area)return;
+ area.replaceChildren();
+ messages.filter(m=>m.to===selectedChat).forEach(m=>{
+ const p=document.createElement('p');
+ p.textContent='You: '+m.text;
+ p.style.color='#c084fc';
+ area.appendChild(p);
+ });
+}
+
+function claim(i){
+ if(claimed.includes(i))return;
+ claimed.push(i);
+ xp+=quests[i].reward;
+ coins+=quests[i].reward*2;
+ while(xp>=5000){xp-=5000;level++}
+ notify('Demo reward claimed!');
+ render();
+}
+
+function buy(i){
+ if(owned.includes(i)){notify('Already owned');return}
+ const p=products[i];
+ let balance=p.currency==='coins'?coins:p.currency==='crystals'?crystals:essence;
+ if(balance<p.price){notify('Not enough currency');return}
+ if(p.currency==='coins')coins-=p.price;
+ if(p.currency==='crystals')crystals-=p.price;
+ if(p.currency==='essence')essence-=p.price;
+ owned.push(i);
+ notify(p.name+' unlocked!');
+ render();
+}
+
+function theme(name){
+ const colors={
+ Original:['#090912','#151525','#a855f7'],
+ Cyber:['#06141b','#102b35','#22d3ee'],
+ Inferno:['#190909','#321414','#f97316'],
+ Nature:['#081710','#142b20','#22c55e'],
+ Royal:['#171205','#302510','#eab308'],
+ Midnight:['#05070d','#101725','#6366f1']
+ };
+ const c=colors[name];
+ document.documentElement.style.setProperty('--bg',c[0]);
+ document.documentElement.style.setProperty('--panel',c[1]);
+ document.documentElement.style.setProperty('--accent',c[2]);
+ selectedTheme=name;
+ render();
+ notify(name+' theme applied');
+}
+
+function saveNav(){
+ const next=[0,1,2,3].map(i=>document.getElementById('slot'+i).value);
+ if(new Set(next).size!==4){
+ notify('Choose four different shortcuts');
+ return;
+ }
+ shortcuts=next;
+ renderNav();
+ notify('Navigation saved');
+}
+
+render();
+</script>
+</body>
+</html>
+
