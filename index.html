@@ -306,4 +306,932 @@ function resetDemo(){
 render();
 </script>
 </body>
+ 
+<script>
+/* VYBE V0.3 — THE CONNECTION */
+
+document.title = 'VYBE — The Connection';
+
+S.friends ??= [];
+S.matches ??= [];
+S.swipeLikes ??= [];
+S.notifications ??= [];
+S.joinedRooms ??= [];
+S.reportHistory ??= [];
+
+Object.assign(icons,{
+ Friends:'♧',
+ Matches:'♡',
+ Notifications:'♢',
+ Safety:'⚙'
+});
+
+profiles.push(
+ {name:'Skye',age:23,icon:'☁️',
+ interests:'Gaming · Movies · Music',
+ bio:'Good energy and late night conversations.'},
+ {name:'Ash',age:26,icon:'🔥',
+ interests:'Fitness · Travel · Gaming',
+ bio:'Always exploring something new.'},
+ {name:'Iris',age:24,icon:'🌈',
+ interests:'Anime · Art · Photography',
+ bio:'Express yourself without limits.'},
+ {name:'Echo',age:25,icon:'🎧',
+ interests:'Music · Technology · Gaming',
+ bio:'Looking for people on the same wavelength.'}
+);
+
+const connectionStyle=document.createElement('style');
+
+connectionStyle.textContent=`
+.connection-banner{
+ background:linear-gradient(135deg,var(--panel),var(--bg));
+ border:1px solid var(--accent);
+ padding:24px;
+ border-radius:22px;
+ margin-bottom:18px;
+}
+.connection-count{
+ font-size:28px;
+ font-weight:800;
+ color:var(--accent);
+}
+.online-dot{
+ display:inline-block;
+ width:9px;
+ height:9px;
+ background:#22c55e;
+ border-radius:50%;
+ margin-right:6px;
+}
+.social-avatar{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:var(--bg);
+ border:2px solid var(--accent);
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ flex-shrink:0;
+}
+.notification-unread{
+ border-left:3px solid var(--accent);
+}
+.social-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+.social-actions button{
+ flex:1;
+}
+.match-card{
+ text-align:center;
+ padding:35px 20px;
+ border:1px solid var(--accent);
+}
+.match-card h1{
+ color:var(--accent);
+}
+`;
+
+document.head.appendChild(connectionStyle);
+
+function notifyConnection(text){
+ S.notifications.unshift({
+  text,
+  time:new Date().toLocaleString(),
+  read:false
+ });
+ S.notifications=S.notifications.slice(0,100);
+}
+
+function activeProfiles(){
+ return profiles.filter(
+  p=>!S.blocked.includes(p.name)
+ );
+}
+
+function socialCard(p){
+ const friend=S.friends.includes(p.name);
+ const pending=S.requests.includes(p.name);
+
+ return `
+ <div class="card">
+  <div class="row">
+   <div class="social-avatar">${p.icon}</div>
+   <div style="flex:1">
+    <h2>${p.name}, ${p.age}</h2>
+    <small>
+     <span class="online-dot"></span>
+     Demo profile
+    </small>
+   </div>
+  </div>
+
+  <p>${p.bio}</p>
+  <span class="tag">${p.interests}</span>
+
+  <div class="social-actions">
+   <button class="primary"
+    onclick="request('${p.name}')"
+    ${friend||pending?'disabled':''}>
+    ${friend?'Friends':pending?'Pending':'Add friend'}
+   </button>
+
+   <button onclick="openConversation('${p.name}')">
+    Message
+   </button>
+  </div>
+
+  <div class="social-actions">
+   <button onclick="block('${p.name}')">
+    Block
+   </button>
+   <button onclick="report('${p.name}')">
+    Report
+   </button>
+  </div>
+ </div>`;
+}
+
+discover=function(){
+ return `
+ <h1>Discover</h1>
+ <p>Find your people. Your way.</p>
+
+ <div class="card">
+  <input id="discoverSearch"
+   placeholder="Search people..."
+   oninput="connectionFilter()">
+
+  <select id="interestFilter"
+   onchange="connectionFilter()">
+   <option value="">All interests</option>
+   <option>Gaming</option>
+   <option>Anime</option>
+   <option>Music</option>
+   <option>Fitness</option>
+   <option>Travel</option>
+   <option>Art</option>
+   <option>Photography</option>
+   <option>Technology</option>
+  </select>
+
+  <select id="ageFilter"
+   onchange="connectionFilter()">
+   <option value="">All adult ages</option>
+   <option value="18-23">18–23</option>
+   <option value="24-29">24–29</option>
+   <option value="30-99">30+</option>
+  </select>
+ </div>
+
+ <div id="results">
+  ${activeProfiles().map(socialCard).join('')}
+ </div>`;
+};
+
+function connectionFilter(){
+ const q=$('discoverSearch').value.toLowerCase();
+ const interest=$('interestFilter').value;
+ const age=$('ageFilter').value;
+
+ const result=activeProfiles().filter(p=>{
+  const text=(p.name+' '+p.interests+' '+p.bio)
+   .toLowerCase();
+
+  if(!text.includes(q))return false;
+  if(interest&&!p.interests.includes(interest))
+   return false;
+
+  if(age){
+   const [min,max]=age.split('-').map(Number);
+   if(p.age<min||p.age>max)return false;
+  }
+
+  return true;
+ });
+
+ $('results').innerHTML=
+  result.map(socialCard).join('')
+  ||'<div class="card">No profiles found.</div>';
+}
+
+request=function(n){
+ if(S.blocked.includes(n))return;
+ if(S.friends.includes(n))return;
+ if(S.requests.includes(n))return;
+
+ S.requests.push(n);
+
+ notifyConnection(
+  'Friend request sent to '+n
+ );
+
+ update('Friend request sent!');
+};
+
+function acceptDemoRequest(n){
+ if(!S.requests.includes(n))return;
+ if(S.blocked.includes(n))return;
+
+ S.requests=S.requests.filter(x=>x!==n);
+
+ if(!S.friends.includes(n))
+  S.friends.push(n);
+
+ notifyConnection(
+  n+' accepted your simulated friend request.'
+ );
+
+ update('Demo friendship created!');
+}
+
+function removeFriend(n){
+ S.friends=S.friends.filter(x=>x!==n);
+ update('Friend removed.');
+}
+
+function cancelRequest(n){
+ S.requests=S.requests.filter(x=>x!==n);
+ update('Request cancelled.');
+}
+
+function friendsView(){
+ const friends=activeProfiles().filter(
+  p=>S.friends.includes(p.name)
+ );
+
+ const pending=activeProfiles().filter(
+  p=>S.requests.includes(p.name)
+ );
+
+ return `
+ <h1>Friends</h1>
+ <p>Your connections. Your people.</p>
+
+ <div class="grid">
+  <div class="card center">
+   <div class="connection-count">
+    ${friends.length}
+   </div>
+   <small>Friends</small>
+  </div>
+
+  <div class="card center">
+   <div class="connection-count">
+    ${pending.length}
+   </div>
+   <small>Pending</small>
+  </div>
+ </div>
+
+ <h2>Your friends</h2>
+
+ ${friends.map(p=>`
+  <div class="card">
+   <div class="row">
+    <div class="social-avatar">${p.icon}</div>
+    <h2>${p.name}</h2>
+   </div>
+
+   <div class="social-actions">
+    <button class="primary"
+     onclick="openConversation('${p.name}')">
+     Message
+    </button>
+
+    <button onclick="removeFriend('${p.name}')">
+     Remove
+    </button>
+   </div>
+  </div>
+ `).join('')||'<p>No friends yet.</p>'}
+
+ <h2>Pending requests</h2>
+
+ ${pending.map(p=>`
+  <div class="card">
+   <h2>${p.icon} ${p.name}</h2>
+   <p>Waiting for acceptance.</p>
+
+   <div class="social-actions">
+    <button class="primary"
+     onclick="acceptDemoRequest('${p.name}')">
+     Simulate acceptance
+    </button>
+
+    <button onclick="cancelRequest('${p.name}')">
+     Cancel
+    </button>
+   </div>
+  </div>
+ `).join('')||'<p>No pending requests.</p>'}
+
+ <button class="primary"
+  onclick="go('Discover')">
+  Discover people
+ </button>
+
+ <p><small>All connections are fictional and local.</small></p>`;
+}
+
+function swipeCandidates(){
+ return activeProfiles().filter(p=>
+  !S.passed.includes(p.name)&&
+  !S.swipeLikes.includes(p.name)
+ );
+}
+
+swipes=function(){
+ const p=swipeCandidates()[0];
+
+ return `
+ <h1>Swipe</h1>
+ <p>Discover new connections.</p>
+
+ <button onclick="go('Matches')">
+  ♡ Matches (${S.matches.length})
+ </button>
+
+ <br><br>
+
+ ${p?`
+ <div class="card center" id="swipeCardV3">
+  <div class="avatar large"
+   style="width:145px;height:145px;font-size:70px">
+   ${p.icon}
+  </div>
+
+  <h1>${p.name}, ${p.age}</h1>
+  <span class="tag">${p.interests}</span>
+  <p>${p.bio}</p>
+
+  <div class="grid">
+   <button onclick="pass('${p.name}')">
+    ✕ Pass
+   </button>
+
+   <button class="primary"
+    onclick="swipeLike('${p.name}')">
+    ♡ Like
+   </button>
+  </div>
+ </div>
+
+ <small>Swipe left to pass or right to like.</small>
+ `:`
+ <div class="card center">
+  <h2>You're all caught up!</h2>
+  <p>All demo profiles explored.</p>
+
+  <button onclick="S.passed=[];update()">
+   Reset passed profiles
+  </button>
+ </div>
+ `}
+
+ <p><small>Fictional adult friendship discovery.</small></p>`;
+};
+
+function swipeLike(n){
+ if(S.swipeLikes.includes(n))return;
+ if(S.blocked.includes(n))return;
+
+ S.swipeLikes.push(n);
+
+ if(['Nova','Kai','Skye','Iris'].includes(n)){
+  if(!S.matches.includes(n)){
+   S.matches.push(n);
+   notifyConnection('New simulated match: '+n);
+  }
+
+  save();
+  go('Matches');
+  toast('IT IS A MATCH! ♡');
+ }else{
+  update('Like sent!');
+ }
+}
+
+let connectionTouch=null;
+
+document.addEventListener('touchstart',e=>{
+ if(e.target.closest('#swipeCardV3')){
+  connectionTouch={
+   x:e.changedTouches[0].clientX,
+   y:e.changedTouches[0].clientY
+  };
+ }else{
+  connectionTouch=null;
+ }
+},{passive:true});
+
+document.addEventListener('touchend',e=>{
+ if(!connectionTouch||page!=='Swipe')return;
+
+ const dx=e.changedTouches[0].clientX
+  -connectionTouch.x;
+ const dy=e.changedTouches[0].clientY
+  -connectionTouch.y;
+
+ connectionTouch=null;
+
+ if(Math.abs(dy)>Math.abs(dx))return;
+
+ const p=swipeCandidates()[0];
+ if(!p)return;
+
+ if(dx>100)swipeLike(p.name);
+ if(dx< -100)pass(p.name);
+},{passive:true});
+
+function matchesView(){
+ const matches=activeProfiles().filter(
+  p=>S.matches.includes(p.name)
+ );
+
+ return `
+ <h1>Matches</h1>
+ <p>When two VYBEs connect.</p>
+
+ ${matches.map(p=>`
+  <div class="card match-card">
+   <div class="avatar large">${p.icon}</div>
+   <h1>${p.name}</h1>
+   <span class="tag">MUTUAL MATCH</span>
+   <p>${p.bio}</p>
+
+   <button class="primary"
+    onclick="openConversation('${p.name}')">
+    Start conversation
+   </button>
+
+   <br><br>
+
+   <button onclick="unmatch('${p.name}')">
+    Remove match
+   </button>
+  </div>
+ `).join('')||`
+  <div class="card center">
+   <h2>No matches yet</h2>
+   <button class="primary"
+    onclick="go('Swipe')">
+    Explore Swipe
+   </button>
+  </div>
+ `}
+
+ <small>Matches are simulated in this demo.</small>`;
+}
+
+function unmatch(n){
+ S.matches=S.matches.filter(x=>x!==n);
+ update('Match removed.');
+}
+
+function openConversation(n){
+ if(S.blocked.includes(n))return;
+ person=n;
+ go('Chat');
+}
+
+chat=function(){
+ const available=activeProfiles();
+
+ if(!available.some(p=>p.name===person)){
+  person=available[0]?.name||'';
+ }
+
+ const selected=available.find(
+  p=>p.name===person
+ );
+
+ return `
+ <h1>Messages</h1>
+ <p>Your conversations.</p>
+
+ <div class="card">
+  ${available.map(p=>`
+   <button
+    style="width:100%;margin-bottom:8px;
+    text-align:left;
+    ${person===p.name?
+     'border-color:var(--accent)':''}"
+    onclick="openConversation('${p.name}')">
+
+    ${p.icon} ${p.name}
+
+    ${S.friends.includes(p.name)?
+     '<span class="tag">Friend</span>':''}
+
+    ${S.matches.includes(p.name)?
+     '<span class="tag">Match</span>':''}
+   </button>
+  `).join('')}
+ </div>
+
+ ${selected?`
+ <div class="card">
+  <div class="row">
+   <div class="social-avatar">
+    ${selected.icon}
+   </div>
+
+   <div>
+    <h2>${selected.name}</h2>
+    <small>Simulated conversation</small>
+   </div>
+  </div>
+
+  <div class="bubble">
+   Hey! Welcome to VYBE.
+  </div>
+
+  ${(S.messages[person]||[]).map(m=>`
+   <div class="bubble ${m.incoming?'':'mine'}">
+    ${esc(m.text)}
+    <br>
+    <small>${esc(m.time)}</small>
+   </div>
+  `).join('')}
+
+  <input id="message"
+   maxlength="500"
+   placeholder="Write a message..."
+   onkeydown="if(event.key==='Enter')sendMessage()">
+
+  <div class="social-actions">
+   <button class="primary"
+    onclick="sendMessage()">
+    Send
+   </button>
+
+   <button onclick="demoReply()">
+    Simulate reply
+   </button>
+  </div>
+
+  <br>
+
+  <button onclick="block('${selected.name}')">
+   Block
+  </button>
+
+  <button onclick="report('${selected.name}')">
+   Report
+  </button>
+ </div>
+ `:'<p>No conversations available.</p>'}
+
+ <small>No messages are sent to real people.</small>`;
+};
+
+function demoReply(){
+ if(!person||S.blocked.includes(person))return;
+
+ const replies=[
+  'That sounds awesome!',
+  'What are your favorite games?',
+  'Tell me more!',
+  'Glad we connected!',
+  'What are you up to today?'
+ ];
+
+ const text=replies[
+  Math.floor(Math.random()*replies.length)
+ ];
+
+ (S.messages[person]??=[]).push({
+  text,
+  incoming:true,
+  time:new Date().toLocaleTimeString([],
+   {hour:'2-digit',minute:'2-digit'})
+ });
+
+ notifyConnection(
+  'Simulated message from '+person
+ );
+
+ update('Demo reply received.');
+}
+
+const publicRooms=[
+ {name:'THE VOID',icon:'🌌',
+ description:'The original VYBE community.'},
+ {name:'GAMING CENTRAL',icon:'🎮',
+ description:'Find people who love gaming.'},
+ {name:'ANIME WORLD',icon:'⚔️',
+ description:'Explore anime and manga.'},
+ {name:'MUSIC LOUNGE',icon:'🎧',
+ description:'Connect through music.'},
+ {name:'THE SOCIAL HUB',icon:'💬',
+ description:'A place for conversations.'}
+];
+
+rooms=function(){
+ return `
+ <h1>Communities</h1>
+ <p>Find where you belong.</p>
+
+ <h2>Explore communities</h2>
+
+ ${publicRooms.map(r=>`
+  <div class="card">
+   <div style="font-size:35px">${r.icon}</div>
+   <h2>${r.name}</h2>
+   <p>${r.description}</p>
+
+   <button class="primary"
+    onclick="joinCommunity('${r.name}')">
+    ${S.joinedRooms.includes(r.name)?
+     'Enter community':'Join community'}
+   </button>
+
+   ${S.joinedRooms.includes(r.name)?`
+    <button onclick="leaveCommunity('${r.name}')">
+     Leave
+    </button>
+   `:''}
+  </div>
+ `).join('')}
+
+ <h2>Your communities</h2>
+
+ ${S.communities.map((n,i)=>`
+  <div class="card">
+   <h2>${esc(n)}</h2>
+   <button onclick="openRoom(S.communities[${i}])">
+    Open
+   </button>
+  </div>
+ `).join('')}
+
+ <div class="card">
+  <h2>Create community</h2>
+
+  <input id="roomName"
+   maxlength="40"
+   placeholder="Community name">
+
+  <button class="primary"
+   onclick="createRoom()">
+   Create
+  </button>
+ </div>`;
+};
+
+function joinCommunity(n){
+ if(!S.joinedRooms.includes(n)){
+  S.joinedRooms.push(n);
+  notifyConnection('You joined '+n);
+ }
+
+ save();
+ openRoom(n);
+}
+
+function leaveCommunity(n){
+ S.joinedRooms=S.joinedRooms.filter(x=>x!==n);
+ update('Community left.');
+}
+
+createRoom=function(){
+ const n=$('roomName').value.trim();
+
+ if(!n)return toast('Enter a community name.');
+
+ if([...S.communities,...publicRooms.map(r=>r.name)]
+  .some(x=>x.toLowerCase()===n.toLowerCase())){
+  return toast('Choose a unique name.');
+ }
+
+ S.communities.push(n);
+ notifyConnection('Community created: '+n);
+ update('Community created!');
+};
+
+function notificationsView(){
+ return `
+ <h1>Notifications</h1>
+ <p>Stay connected.</p>
+
+ <div class="social-actions">
+  <button onclick="readNotifications()">
+   Mark all as read
+  </button>
+
+  <button onclick="clearNotifications()">
+   Clear all
+  </button>
+ </div>
+
+ <br>
+
+ ${S.notifications.map((n,i)=>`
+  <div class="card
+   ${n.read?'':'notification-unread'}">
+
+   <small>${n.read?'Read':'● New'}</small>
+   <p>${esc(n.text)}</p>
+   <small>${esc(n.time)}</small>
+
+   ${n.read?'':`
+    <br><br>
+    <button onclick="readNotification(${i})">
+     Mark as read
+    </button>
+   `}
+  </div>
+ `).join('')||`
+  <div class="card center">
+   <h2>You're all caught up!</h2>
+   <p>No notifications.</p>
+  </div>
+ `}`;
+}
+
+function readNotification(i){
+ if(S.notifications[i])
+  S.notifications[i].read=true;
+
+ update();
+}
+
+function readNotifications(){
+ S.notifications.forEach(n=>n.read=true);
+ update('Notifications marked as read.');
+}
+
+function clearNotifications(){
+ S.notifications=[];
+ update('Notifications cleared.');
+}
+
+function safetyView(){
+ return `
+ <h1>Safety Center</h1>
+ <p>Your safety. Your control.</p>
+
+ <div class="card">
+  <h2>Blocked profiles</h2>
+
+  ${S.blocked.map(n=>`
+   <div class="row">
+    <p style="flex:1">${esc(n)}</p>
+    <button onclick="unblock('${n}')">
+     Unblock
+    </button>
+   </div>
+  `).join('')||'<p>No blocked profiles.</p>'}
+ </div>
+
+ <div class="card">
+  <h2>Report history</h2>
+
+  ${S.reports.map(r=>`
+   <div class="bubble">
+    <b>${esc(r.name)}</b>
+    <p>${esc(r.reason)}</p>
+    <small>Stored locally · Not submitted</small>
+   </div>
+  `).join('')||'<p>No reports.</p>'}
+ </div>
+
+ <div class="card">
+  <h2>Privacy</h2>
+  <p>This prototype uses fictional adult profiles.</p>
+  <p>No real accounts, payments, location sharing
+   or communication with other users.</p>
+
+  <button onclick="go('Settings')">
+   Privacy settings
+  </button>
+ </div>
+
+ <small>Production moderation and age protections
+ must be implemented before public launch.</small>`;
+}
+
+block=function(n){
+ if(!confirm('Block '+n+'?'))return;
+
+ if(!S.blocked.includes(n))
+  S.blocked.push(n);
+
+ S.friends=S.friends.filter(x=>x!==n);
+ S.matches=S.matches.filter(x=>x!==n);
+ S.requests=S.requests.filter(x=>x!==n);
+
+ update('Profile blocked.');
+};
+
+const originalHomeV2=home;
+
+home=function(){
+ const unread=S.notifications.filter(
+  n=>!n.read
+ ).length;
+
+ return originalHomeV2()+`
+ <br>
+
+ <div class="connection-banner">
+  <small>VYBE V0.3</small>
+  <h1>THE CONNECTION</h1>
+  <p>Find your people. Build your world.</p>
+
+  <div class="grid">
+   <button onclick="go('Friends')">
+    <div class="connection-count">
+     ${S.friends.length}
+    </div>
+    Friends
+   </button>
+
+   <button onclick="go('Matches')">
+    <div class="connection-count">
+     ${S.matches.length}
+    </div>
+    Matches
+   </button>
+
+   <button onclick="go('Notifications')">
+    <div class="connection-count">
+     ${unread}
+    </div>
+    Notifications
+   </button>
+
+   <button onclick="go('Safety')">
+    <div style="font-size:28px">⚙</div>
+    Safety
+   </button>
+  </div>
+ </div>`;
+};
+
+const originalRenderV2=render;
+
+render=function(){
+ const socialViews={
+  Friends:friendsView,
+  Matches:matchesView,
+  Notifications:notificationsView,
+  Safety:safetyView
+ };
+
+ originalRenderV2();
+
+ if(socialViews[page]){
+  $('app').innerHTML=socialViews[page]()+`
+   <footer>
+    VYBE V0.3 · THE CONNECTION
+    <br><br>
+    A NOVEXARYN PRODUCT
+    <br><br>
+    LOCAL DEMO
+   </footer>`;
+ }else{
+  const footer=$('app').querySelector('footer');
+
+  if(footer){
+   footer.innerHTML=`
+    VYBE V0.3 · THE CONNECTION
+    <br><br>
+    A NOVEXARYN PRODUCT
+    <br><br>
+    LOCAL DEMO`;
+  }
+ }
+};
+
+const originalResetV2=resetDemo;
+
+resetDemo=function(){
+ if(!confirm('Reset all VYBE demo data?'))return;
+
+ S=JSON.parse(JSON.stringify(defaults));
+
+ Object.assign(S,{
+  friends:[],
+  matches:[],
+  swipeLikes:[],
+  notifications:[],
+  joinedRooms:[],
+  reportHistory:[]
+ });
+
+ save();
+ go('Home');
+ toast('Demo reset.');
+};
+
+save();
+render();
+</script>
 </html>
